@@ -24,6 +24,13 @@ export default function Home() {
   };
 
   useEffect(() => {
+    // Safety net: if the 3D scene never reports ready (slow network, no WebGL),
+    // reveal the page anyway so the visitor is never trapped on the preloader.
+    const failsafe = setTimeout(() => setIsLoaded(true), 6000);
+    return () => clearTimeout(failsafe);
+  }, []);
+
+  useEffect(() => {
     // Smooth progress simulation while real assets stream
     const interval = setInterval(() => {
       setProgress((prev) => {

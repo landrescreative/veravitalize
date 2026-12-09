@@ -81,7 +81,7 @@ export default function Scene({ onProgress, onLoaded }) {
 
     var crema;
     const cremaPivot = new THREE.Group();
-    cremaPivot.position.set(0, -4, 0);
+    cremaPivot.position.set(0, -5.4, 0);
     cremaPivot.rotation.set(Math.PI * 0.05, Math.PI * 1.25, 0);
     scene.add(cremaPivot);
 
@@ -128,7 +128,7 @@ export default function Scene({ onProgress, onLoaded }) {
           cremaPivot.position,
           {
             x: 0,
-            y: -4,
+            y: -5.4,
             z: 0,
           },
           {
