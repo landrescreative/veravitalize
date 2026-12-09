@@ -110,7 +110,7 @@ export default function Header() {
 const Container = styled.div`
   min-height: calc(100vh - 75px);
   position: relative;
-  padding: 18px 24px 50px;
+  padding: 64px 24px 56px;
   width: 100%;
   max-width: 1600px;
   margin: 0 auto;
