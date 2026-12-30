@@ -1,37 +1,61 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const NAV_LINKS = [
-  { href: '#duo', label: 'Formula' },
-  { href: '#process', label: 'Process' },
-  { href: '#benefits', label: 'Benefits' },
+  { href: '#duo', label: 'Collection' },
+  { href: '#formula', label: 'Formula' },
+  { href: '#botanical', label: 'Harvest' },
   { href: '#discovery', label: 'Discovery Kit' },
 ];
 
-export default function Navbar() {
-  const [darkHeader, setDarkHeader] = useState(false);
+export default function Navbar({ filmTheme = 'dark' }) {
+  const [darkHeader, setDarkHeader] = useState(filmTheme === 'dark');
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef(null);
 
   useEffect(() => {
-    const darkSections = Array.from(document.querySelectorAll('[data-theme="dark"]'));
-    if (!darkSections.length) return undefined;
+    let rafId = null;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const update = () => {
-      const probeY = 44;
-      const onDark = darkSections.some((el) => {
+      rafId = null;
+      const probeY = 42;
+      const themed = Array.from(document.querySelectorAll('[data-theme]'));
+      const hit = themed.find((el) => {
         const rect = el.getBoundingClientRect();
         return rect.top <= probeY && rect.bottom > probeY;
       });
-      setDarkHeader(onDark);
+      if (hit) {
+        if (hit.id === 'top') {
+          setDarkHeader(filmTheme === 'dark');
+        } else {
+          setDarkHeader(hit.getAttribute('data-theme') === 'dark');
+        }
+      } else {
+        setDarkHeader(false);
+      }
+
+      if (progressRef.current && !reduce) {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+    };
+
+    const schedule = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(update);
+      }
     };
 
     update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
     };
-  }, []);
+  }, [filmTheme]);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -61,7 +85,7 @@ export default function Navbar() {
               />
               <path
                 d="M6.5 17.5L14.5 9.5"
-                stroke={darkHeader ? '#0f1f18' : '#f6f8f7'}
+                stroke={darkHeader ? '#0a1711' : '#eef3ef'}
                 strokeWidth="1.6"
                 strokeLinecap="round"
               />
@@ -82,8 +106,8 @@ export default function Navbar() {
 
           <a href="#discovery" className="vv-nav-cta">
             <span className="vv-roll-label">
-              <span>Request Sample</span>
-              <span aria-hidden="true">Request Sample</span>
+              <span>Reserve Kit</span>
+              <span aria-hidden="true">Reserve Kit</span>
             </span>
           </a>
 
@@ -97,6 +121,9 @@ export default function Navbar() {
             Menu
           </button>
         </div>
+        <span className="vv-nav-progress" aria-hidden="true">
+          <span ref={progressRef} className="vv-nav-progress-fill" />
+        </span>
       </header>
 
       {menuOpen && (
@@ -135,7 +162,7 @@ export default function Navbar() {
             className="vv-btn"
             onClick={() => setMenuOpen(false)}
           >
-            Request Sample
+            Reserve Discovery Kit
           </a>
         </div>
       )}

@@ -1,137 +1,185 @@
+export const FILM_ACTS = [
+  {
+    id: 'opening',
+    navLabel: 'Opening',
+    title: 'VeraVitalize',
+    body: 'Cold-pressed Aloe Barbadensis skincare sealed in recyclable emerald glass.',
+    bg: '#0a1711',
+    light: false,
+    align: 'left',
+    progressStop: 0.0,
+    facts: [
+      { value: '2 hrs', label: 'Harvest to cold press' },
+      { value: '350 ml', label: 'UV emerald glass jar' },
+      { value: 'pH 5.2', label: 'Whole inner leaf fillet' },
+    ],
+    fallbackImage: '/renders/hero-cream.webp',
+    fallbackAlt: 'VeraVitalize Restorative Cream frosted emerald glass jar on a frost mineral plinth',
+    fallbackBg: '#eaefee',
+  },
+  {
+    id: 'vessel',
+    navLabel: 'Glass',
+    title: 'Heavy emerald glass',
+    body: 'Thick frosted walls shield active aloe polysaccharides from UV light and thermal drift, sealed beneath a precision matte torque cap.',
+    bg: '#10241b',
+    light: false,
+    align: 'right',
+    progressStop: 0.34,
+    facts: [
+      { value: '350 ml', label: 'Recyclable frosted vessel' },
+      { value: '2 hours', label: 'Harvest-to-fill cold window' },
+    ],
+    fallbackImage: '/renders/duo-cream.webp',
+    fallbackAlt: 'Sculptural close-up of the VeraVitalize 350 ml frosted emerald glass jar',
+    fallbackBg: '#eaefee',
+  },
+  {
+    id: 'core',
+    navLabel: 'Inner Core',
+    title: 'Pure inner fillet',
+    body: 'Organic Aloe Barbadensis leaves are hand-cut and cold-stabilized within two hours of harvest. Whole inner gel, never reconstituted from powder.',
+    bg: '#eef3ef',
+    light: true,
+    align: 'left',
+    progressStop: 0.67,
+    facts: [
+      { value: 'pH 5.2', label: 'Skin-equilibrium barrier care' },
+      { value: '100%', label: 'Cold-pressed inner leaf gel' },
+    ],
+    fallbackImage: '/renders/cream-open.webp',
+    fallbackAlt: 'VeraVitalize Restorative Cream glass jar with the white cap lifted open',
+    fallbackBg: '#101f18',
+  },
+  {
+    id: 'duo',
+    navLabel: 'The Duo',
+    title: 'Two vessels, one ritual',
+    body: 'Layer cooling Hydrating Gel first, then seal in lasting moisture with Restorative Cream.',
+    bg: '#0d1e17',
+    light: false,
+    align: 'bottom',
+    progressStop: 1.0,
+    facts: [
+      { value: '$68', label: 'Restorative Cream 350 ml' },
+      { value: '$44', label: 'Hydrating Gel 150 ml' },
+    ],
+    fallbackImage: '/renders/studio-duo.webp',
+    fallbackAlt: 'VeraVitalize Restorative Cream jar beside the Hydrating Gel botanical tube',
+    fallbackBg: '#eaefee',
+  },
+];
+
 export const PRODUCTS = {
   cream: {
     id: 'cream',
     name: 'Restorative Cream',
-    spec: '350 ml glass jar',
-    note: 'Cold-pressed Aloe Barbadensis & barrier lipids',
+    spec: '350 ml',
+    price: '$68',
+    note: 'Cold-pressed Aloe Barbadensis and barrier lipids in heavy frosted emerald glass.',
     image: '/renders/duo-cream.webp',
-    alt: 'Close sculptural render of the VeraVitalize Restorative Cream frosted emerald glass jar',
-    modelPath: '/assets/models/cream.glb',
-    fieldBg: '#e9efec',
+    alt: 'VeraVitalize Restorative Cream frosted emerald glass jar',
+    fieldBg: '#eaefee',
+    actProgress: 0.0,
   },
   gel: {
     id: 'gel',
     name: 'Hydrating Gel',
-    spec: 'Bio-active aloe tube',
-    note: 'Cooling pure aloe filtrate for post-sun & layering',
+    spec: '150 ml',
+    price: '$44',
+    note: 'Cooling pure aloe filtrate formulated for calm layering and post-sun recovery.',
     image: '/renders/duo-gel.webp',
-    alt: 'Close sculptural render of the VeraVitalize Hydrating Gel botanical tube',
-    modelPath: '/assets/models/gel.glb',
-    fieldBg: '#dde6e1',
+    alt: 'VeraVitalize Hydrating Gel matte botanical tube',
+    fieldBg: '#dee6e1',
+    actProgress: 1.0,
   },
 };
 
 export const PRODUCT_LIST = [PRODUCTS.cream, PRODUCTS.gel];
 
-export const PROCESS_ACTS = [
-  {
-    id: 'harvest',
-    verb: 'HARVEST',
-    tag: 'Two-hour cold window',
-    image: '/renders/aloe-rosette.webp',
-    alt: 'Macro view of fresh Aloe Barbadensis leaves holding morning dew drops',
-    caption:
-      'Certified organic Aloe Barbadensis leaves are cut by hand and kept whole until pressing begins.',
-    bg: '#0f1f18',
-    light: false,
-  },
-  {
-    id: 'stabilize',
-    verb: 'STABILIZE',
-    tag: 'Pure inner fillet',
-    image: '/renders/aloe-slices.webp',
-    alt: 'Freshly sliced Aloe Vera cross-sections revealing translucent inner gel fillet',
-    caption:
-      'Inner gel fillets are cold-stabilized within two hours to retain active polysaccharides without powder reconstitution.',
-    bg: '#ffffff',
-    light: true,
-  },
-  {
-    id: 'unseal',
-    verb: 'UNSEAL',
-    tag: 'Recyclable glass',
-    image: '/renders/cream-open.webp',
-    alt: 'VeraVitalize Restorative Cream glass jar with lid lifted against a dark botanical backdrop',
-    caption:
-      'Filled into thick emerald glass and matte caps designed to protect potency from heat and stray light.',
-    bg: '#0c1813',
-    light: false,
-  },
-];
-
 export const CAPABILITIES = [
   {
-    name: 'Cold-pressed aloe',
+    name: 'Cold-pressed inner fillet',
     detail:
-      'Stabilized directly from fresh inner leaf fillets instead of dehydrated powder concentrates.',
+      'Pressed directly from freshly cut Aloe Barbadensis leaves rather than dehydrated powder concentrates.',
   },
   {
-    name: 'Active serum pairing',
+    name: 'Barrier lipid pairing',
     detail:
-      'Layers cleanly beneath hyaluronic acid, niacinamide, and gentle evening retinoids.',
+      'Absorbs cleanly beneath hyaluronic serums, niacinamide, mineral sunscreen, and evening retinoids.',
   },
   {
-    name: 'Adaptive pH balance',
+    name: 'Adaptive pH equilibrium',
     detail:
-      'Formulated near skin equilibrium to calm redness after wind, sun, or dry indoor air.',
+      'Balanced near pH 5.2 to soothe redness after wind, sun exposure, or dry indoor heating.',
   },
   {
-    name: 'Clean formulation',
+    name: 'Botanical purity',
     detail:
-      'Vegan and cruelty-free, with zero parabens, sulfates, synthetic dyes, or heavy fragrance.',
+      'Vegan and cruelty-free, formulated without parabens, sulfates, synthetic dyes, or heavy perfume.',
   },
   {
-    name: 'Recyclable glass',
+    name: 'Recyclable glass vessels',
     detail:
-      'Reusable heavy jar architecture packed in carbon-neutral mailers without loose plastic.',
+      'Heavy reusable emerald jars and matte tubes shipped in plastic-free molded pulp mailers.',
   },
 ];
 
 export const GALLERY_FRAMES = [
   {
     src: '/renders/aloe-rosette.webp',
-    alt: 'Aloe Barbadensis leaf rosette with surface moisture',
-    label: 'Leaf geometry',
+    alt: 'Fresh Aloe Barbadensis leaf rosette catching morning moisture',
+    label: 'Whole leaf harvest',
+    wide: true,
   },
   {
     src: '/renders/duo-cream.webp',
-    alt: 'Detail of the VeraVitalize 350 ml cream jar cap and frosted glass',
-    label: 'Glass finish',
+    alt: 'Frosted emerald glass shoulders and matte white cap of Restorative Cream',
+    label: 'Emerald glass finish',
   },
   {
     src: '/renders/aloe-slices.webp',
-    alt: 'Stacked cross-sections of fresh aloe fillet on white ground',
-    label: 'Inner fillet',
-    contain: true,
+    alt: 'Cross-sections of freshly sliced Aloe Barbadensis inner gel fillet',
+    label: 'Cold-cut inner fillet',
+    lightFrame: true,
   },
   {
     src: '/renders/cream-open.webp',
-    alt: 'Open glass rim and lifted cap of Restorative Cream',
-    label: 'Seal mechanics',
+    alt: 'Open jar rim and lifted seal cap of VeraVitalize Restorative Cream',
+    label: 'Torque seal mechanics',
   },
   {
     src: '/renders/duo-gel.webp',
-    alt: 'Sculptural matte green tube of Hydrating Gel',
-    label: 'Gel silhouette',
+    alt: 'Matte botanical green tube of VeraVitalize Hydrating Gel',
+    label: 'Hydrating Gel vessel',
   },
   {
-    src: '/renders/aloe-planters.webp',
-    alt: 'Two hands raising ceramic planters holding mature aloe plants',
-    label: 'Whole botanical',
+    src: '/renders/studio-duo.webp',
+    alt: 'VeraVitalize Restorative Cream jar beside the Hydrating Gel botanical tube',
+    label: 'Complete daily ritual',
+    full: true,
+    containFrame: true,
   },
 ];
 
-export const CLUB_BENEFITS = [
+export const FORMULA_METRICS = [
+  { value: '100%', label: 'Cold-pressed inner leaf fillet' },
+  { value: '2 hrs', label: 'Harvest to cold stabilization' },
+  { value: '5.2', label: 'Skin-equilibrium pH' },
+  { value: '0%', label: 'Synthetic fragrance or dyes' },
+];
+
+export const KIT_PERKS = [
   {
-    title: 'Discovery Duo sample',
-    text: 'Conceptual travel set pairing Restorative Cream and Hydrating Gel.',
+    title: 'Two travel vessels',
+    text: 'Paired 30 ml Restorative Cream and 20 ml Hydrating Gel for a full two-week trial.',
   },
   {
-    title: 'Seasonal batch notes',
-    text: 'Harvest logs, ingredient specs, and layering guides by email.',
+    title: 'Fresh batch dispatch',
+    text: 'Poured from the current cold-pressed run and shipped within 48 business hours.',
   },
   {
-    title: 'Zero online charge',
-    text: 'This studio showcase records sample requests locally without payment.',
+    title: 'Full-size credit',
+    text: 'Your $24 kit fee applies directly toward your first full-size Restorative Cream or Gel.',
   },
 ];

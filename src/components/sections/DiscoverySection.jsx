@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CLUB_BENEFITS } from '../../data/veraData';
+import { KIT_PERKS } from '../../data/veraData';
 
 export default function DiscoverySection() {
   const [form, setForm] = useState({ name: '', email: '', goal: '' });
@@ -21,7 +21,7 @@ export default function DiscoverySection() {
   };
 
   return (
-    <section id="discovery" className="vv-discovery">
+    <section id="discovery" className="vv-discovery" data-theme="light">
       <div className="vv-discovery-bg">
         <img
           src="/renders/aloe-planters.webp"
@@ -29,7 +29,7 @@ export default function DiscoverySection() {
           width="1600"
           height="1200"
           loading="lazy"
-          className="vv-discovery-photo"
+          className="vv-discovery-photo vv-discovery-drift"
         />
       </div>
 
@@ -37,29 +37,32 @@ export default function DiscoverySection() {
         <div className="vv-discovery-card" data-reveal>
           {submitted ? (
             <div className="vv-form-success" role="status">
-              <h2 className="vv-card-title">Request logged</h2>
+              <h2 className="vv-card-title">Reservation received</h2>
               <p className="vv-card-copy">
-                Thank you, {form.name.trim()}. Your Discovery Duo sample preference
-                for {form.email.trim()} has been recorded in this local showcase preview.
+                Thank you, {form.name.trim()}. Your Discovery Kit reservation for{' '}
+                {form.email.trim()} has been logged with our next cold-pressed batch.
               </p>
               <button
                 type="button"
-                className="vv-btn vv-btn-outline"
+                className="vv-btn vv-btn-ink"
                 onClick={handleReset}
               >
-                Register another address
+                Reserve another kit
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="vv-form">
-              <h2 className="vv-card-title">Claim the Discovery Duo</h2>
+              <div className="vv-card-head">
+                <h2 className="vv-card-title">Reserve the Discovery Kit</h2>
+                <span className="vv-card-price vv-tabular">$24</span>
+              </div>
               <p className="vv-card-copy">
-                Reserve a conceptual sample set pairing Restorative Cream and Hydrating Gel.
-                No payment is collected online.
+                Experience Restorative Cream and Hydrating Gel together for two weeks,
+                with $24 credited toward your first full-size vessel.
               </p>
 
               <ul className="vv-benefit-list">
-                {CLUB_BENEFITS.map((item) => (
+                {KIT_PERKS.map((item) => (
                   <li key={item.title} className="vv-benefit-item">
                     <strong>{item.title}</strong>
                     <span>{item.text}</span>
@@ -87,7 +90,7 @@ export default function DiscoverySection() {
                   name="email"
                   type="email"
                   required
-                  placeholder="sofia@example.com"
+                  placeholder="sofia@veravitalize.com"
                   value={form.email}
                   onChange={handleChange}
                 />
@@ -99,7 +102,7 @@ export default function DiscoverySection() {
                   id="vv-goal"
                   name="goal"
                   rows="2"
-                  placeholder="Hydration, barrier recovery, or calming redness"
+                  placeholder="Barrier recovery, deep hydration, or calming redness"
                   value={form.goal}
                   onChange={handleChange}
                 />
@@ -107,14 +110,10 @@ export default function DiscoverySection() {
 
               <button type="submit" className="vv-btn vv-btn-full">
                 <span className="vv-roll-label">
-                  <span>Request Sample</span>
-                  <span aria-hidden="true">Request Sample</span>
+                  <span>Reserve Discovery Kit</span>
+                  <span aria-hidden="true">Reserve Discovery Kit</span>
                 </span>
               </button>
-
-              <p className="vv-form-note">
-                Conceptual brand showcase by Landres Creative. Submissions stay in the browser.
-              </p>
             </form>
           )}
         </div>
